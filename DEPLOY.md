@@ -44,7 +44,8 @@ sh deploy/enable-https.sh
 docker compose ps -a
 docker compose logs --tail=100 backend worker migrate
 curl --fail https://openverse.site/healthz
-curl --fail https://openverse.site/openapi.json
+# 401: документация закрыта входом админа (200 был бы утечкой)
+curl --silent --output /dev/null --write-out '%{http_code}\n' https://openverse.site/openapi.json
 ```
 
 Контейнер `migrate` должен завершиться с кодом `0`. API и worker запускаются

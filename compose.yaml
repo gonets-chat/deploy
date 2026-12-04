@@ -19,6 +19,18 @@ x-app: &app
     DEBUG: "false"
     SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env (at least 32 characters)}
     WS_ALLOWED_ORIGINS: ${WS_ALLOWED_ORIGINS:?Set WS_ALLOWED_ORIGINS in .env}
+    # Confirmation codes: "console" only writes them to the log, use "smtp" in production.
+    EMAIL_BACKEND: ${EMAIL_BACKEND:-console}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    SMTP_FROM: ${SMTP_FROM:-}
+    SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+    SMTP_SSL: ${SMTP_SSL:-false}
+    # The API docs stay closed until both values are set.
+    DOCS_ADMIN_USERNAME: ${DOCS_ADMIN_USERNAME:-}
+    DOCS_ADMIN_PASSWORD_HASH: ${DOCS_ADMIN_PASSWORD_HASH:-}
   init: true
   logging: &logging
     driver: json-file
@@ -71,7 +83,7 @@ services:
       migrate:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=3).close()"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
       interval: 30s
       timeout: 5s
       start_period: 20s
