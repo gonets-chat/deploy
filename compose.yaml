@@ -36,10 +36,15 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
-      - "443:443"
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
     volumes:
       - letsencrypt:/etc/letsencrypt:ro
       - acme_webroot:/var/www/certbot:ro
+      - ./deploy/nginx.vless.conf:/etc/nginx/openverse-https.conf:ro
+      - ./deploy/nginx.vless-app.conf:/etc/nginx/openverse-app.conf:ro
+      - ./deploy/nginx.security.conf:/etc/nginx/openverse-security.conf:ro
+      - /var/log/openverse-security:/var/log/security
     depends_on:
       backend:
         condition: service_healthy

@@ -1,0 +1,16 @@
+Openverse scanner filtering, configured 2026-11-05
+Source list: https://sites.google.com/view/vlessguide2026/guide
+150 user-requested IP/CIDR entries. Attribution to RKN has not been independently verified.
+UFW is enabled in BLACKLIST-ONLY mode: default incoming ALLOW. Other service ports remain accessible.
+Docker-published ports also filtered using OVS-SCANNERS via DOCKER-USER on ens3.
+Static source list: /etc/ufw/openverse-scanners.txt
+Docker persistence: /etc/systemd/system/docker.service.d/openverse-scanners.conf
+Nginx probe locations: /root/deploy/deploy/nginx.security.conf
+Nginx probe log: /var/log/openverse-security/probes.log
+Fail2ban jail: openverse-probes; 3 hits in 10 minutes -> 24-hour ban on TCP 443 and Docker HTTP 80.
+SSH and loopback/current admin source are excluded from this custom jail; existing SSH jail preserved.
+Status: fail2ban-client status openverse-probes
+Unban: fail2ban-client set openverse-probes unbanip IP_ADDRESS
+Firewall: ufw status numbered
+Backup: /root/deploy/backup-security-20261105-160220
+This filters connections and probes, not passive DPI/traffic analysis.
