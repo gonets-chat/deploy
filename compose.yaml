@@ -31,6 +31,11 @@ x-app: &app
     # The API docs stay closed until both values are set.
     DOCS_ADMIN_USERNAME: ${DOCS_ADMIN_USERNAME:-}
     DOCS_ADMIN_PASSWORD_HASH: ${DOCS_ADMIN_PASSWORD_HASH:-}
+    # Acting as test accounts (see ACT_AS.md). Off unless switched on in .env.
+    ACT_AS_ENABLED: ${ACT_AS_ENABLED:-false}
+    ACT_AS_KEY_SHA256: ${ACT_AS_KEY_SHA256:-}
+    ACT_AS_TOKEN_MINUTES: ${ACT_AS_TOKEN_MINUTES:-30}
+    ACT_AS_ALLOWED_IPS: ${ACT_AS_ALLOWED_IPS:-[]}
   init: true
   logging: &logging
     driver: json-file
