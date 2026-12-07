@@ -68,6 +68,9 @@
 
    | Действие | Запрос |
    |---|---|
+   | Свой профиль | `GET /users/me` |
+   | Изменить имя и описание | `PATCH /users/me` `{"first_name": "Анна", "second_name": "Смирнова", "username": "anna_s", "bio": "О себе"}` (что прислано, то и меняется; имя и фамилия до 50 символов, логин 3–50, описание до 300) |
+   | Аватар | `POST /users/me/avatar`, форма с файлом `file` (JPEG, PNG или WebP, до 3 МБ); убрать — `DELETE /users/me/avatar` |
    | Пост | `POST /posts` `{"content": "текст"}` |
    | Лента | `GET /feed` |
    | Лайк / убрать | `PUT` / `DELETE /posts/{id}/like` |
@@ -89,6 +92,7 @@
    | Создать сообщество | `POST /feed/communities` `{"slug": "kino-club", "name": "Киноклуб", "description": "О фильмах", "category": "Кино"}` |
    | Изменить своё сообщество | `PATCH /feed/communities/{slug}` `{"name": ..., "description": ..., "category": ...}` (что прислано, то и меняется; пустая строка очищает описание или категорию) |
    | Пост от сообщества | `POST /feed/communities/{slug}/posts` `{"content": "текст"}` (только владелец) |
+   | Картинка сообщества | `POST /feed/communities/{slug}/avatar`, форма с файлом `file` (JPEG, PNG или WebP, до 3 МБ); убрать — `DELETE /feed/communities/{slug}/avatar` (только владелец) |
 
    Создавать могут тестовые аккаунты и администраторы; создатель становится владельцем и
    первым подписчиком. Адрес (`slug`): латиница, цифры и дефис, от 3 до 40 символов, без
